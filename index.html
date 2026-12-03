@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un Million de Chances</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <header>
+            <h1 aria-label="Un Million de Chances"><span class="titre-haut">Un Million</span><span class="titre-bas">de Chances</span></h1>
+            <p class="sous-titre">Un nombre entre 0 et 1&nbsp;000&nbsp;000 chaque jour. Collectionne les badges.</p>
+            <div class="reglages">
+                <button id="btn-son" class="son" aria-label="Activer ou couper le son">🔊 Son</button>
+                <button id="btn-confettis" class="son" aria-label="Activer ou couper les confettis">🎊 Confettis</button>
+                <button id="btn-anim" class="son" aria-label="Activer ou couper l'animation du tirage">🎬 Animation</button>
+            </div>
+        </header>
+
+        <nav class="onglets">
+            <button class="onglet actif" data-vue="aujourdhui"><span class="ico">🎲</span><span class="lib">Aujourd'hui</span></button>
+            <button class="onglet" data-vue="collection"><span class="ico">📚</span><span class="lib">Collection</span></button>
+            <button class="onglet" data-vue="competences"><span class="ico">🌳</span><span class="lib">Compétences</span><span id="point-comp" class="point" hidden></span></button>
+            <button class="onglet" data-vue="boutique"><span class="ico">🛒</span><span class="lib">Boutique</span></button>
+            <button class="onglet" data-vue="historique"><span class="ico">📊</span><span class="lib">Stats</span></button>
+        </nav>
+
+        <p id="chargement" class="chargement">Calcul des raretés…</p>
+
+        <!-- Vue : tirage du jour -->
+        <section id="vue-aujourdhui" class="vue">
+            <div class="carte-nombre">
+                <div id="nombre" class="nombre">—</div>
+                <div id="rang" class="rang"></div>
+                <div id="ep" class="ep"></div>
+            </div>
+
+            <div id="badges-jour" class="badges-jour"></div>
+
+            <button id="btn-lancer" class="gros">Tirer mon nombre</button>
+            <button id="btn-tout-tirer" class="secondaire tout-tirer" hidden>⚡ Tout tirer d'un coup</button>
+            <p id="compte" class="compte"></p>
+            <p class="astuce">Astuce : la barre d'espace lance le tirage.</p>
+
+            <p id="info-gain" class="info-gain"></p>
+            <p id="info-chance" class="info-chance"></p>
+            <p id="serie" class="serie"></p>
+
+            <div class="actions">
+                <button id="btn-partager" class="secondaire" hidden>Copier pour partager</button>
+            </div>
+
+            <details class="options">
+                <summary>⚙️ Options</summary>
+
+                <label class="libre">
+                    <input type="checkbox" id="mode-libre"> Mode libre (relancer sans limite, pour tester)
+                </label>
+
+                <form id="form-code" class="code" autocomplete="off">
+                    <input type="text" id="champ-code" placeholder="Code secret" maxlength="30" autocapitalize="characters" spellcheck="false">
+                    <button type="submit" class="secondaire">Valider</button>
+                </form>
+                <p id="msg-code" class="msg-code"></p>
+
+                <div class="actions">
+                    <button id="btn-reset" class="danger">Réinitialiser la partie</button>
+                </div>
+            </details>
+        </section>
+
+        <!-- Vue : collection -->
+        <section id="vue-collection" class="vue" hidden>
+            <p id="progression" class="progression"></p>
+            <div class="sections filtres" id="filtres-collection">
+                <button class="section actif" data-filtre="tous">Tous</button>
+                <button class="section" data-filtre="trouves">Découverts</button>
+                <button class="section" data-filtre="manquants">À trouver</button>
+            </div>
+            <div id="grille-badges" class="grille-badges"></div>
+        </section>
+
+        <!-- Vue : historique -->
+        <section id="vue-historique" class="vue" hidden>
+            <div id="stats-jeu"></div>
+            <p id="total-ep" class="progression"></p>
+            <ul id="liste-historique" class="historique"></ul>
+        </section>
+
+        <!-- Vue : arbre de compétences (rempli par competences.js) -->
+        <section id="vue-competences" class="vue" hidden></section>
+
+        <!-- Vue : boutique (remplie par boutique.js) -->
+        <section id="vue-boutique" class="vue" hidden></section>
+    </main>
+
+    <div id="flash" class="flash"></div>
+    <canvas id="confetti" class="confetti"></canvas>
+
+    <script src="pourcentages.js"></script>
+    <script src="script.js"></script>
+    <script src="competences.js"></script>
+    <script src="boutique.js"></script>
+    <script src="statistiques.js"></script>
+    <script src="interface.js"></script>
+</body>
+</html>
